@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#145c43">
+  <title>Calculadora de IMC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Calculadora IMC, inicio"><span class="brand-mark" aria-hidden="true">+</span> bienestar<span class="brand-light">.verde</span></a>
+      <span class="top-note">Una guía sencilla para conocerte</span>
+    </header>
+
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> SALUD Y BIENESTAR</p>
+        <h1>Conoce tu <em>IMC</em></h1>
+        <p class="intro">Ingresa tu peso y tu altura para obtener un cálculo orientativo de tu índice de masa corporal.</p>
+      </div>
+      <div class="leaf-art" aria-hidden="true"><span>✳</span></div>
+    </section>
+
+    <section class="calculator-card" aria-labelledby="form-title">
+      <div class="card-heading">
+        <div><p class="step-label">TU CÁLCULO</p><h2 id="form-title">¿Cuáles son tus medidas?</h2></div>
+        <span class="formula-chip">IMC = peso / altura²</span>
+      </div>
+      <form id="bmi-form" novalidate>
+        <div class="fields">
+          <label class="field">
+            <span>Peso</span>
+            <span class="input-wrap"><input id="weight" name="weight" type="number" min="1" max="500" step="0.1" placeholder="Ej. 70" inputmode="decimal" required><span>kg</span></span>
+          </label>
+          <label class="field">
+            <span>Altura</span>
+            <span class="input-wrap"><input id="height" name="height" type="number" min="0.5" max="2.8" step="0.01" placeholder="Ej. 1.65" inputmode="decimal" required><span>m</span></span>
+          </label>
+          <button type="submit">Calcular IMC <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="form-hint">Usa la altura en metros, por ejemplo: 1.65</p>
+        <p class="error" id="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="result-card" id="result" aria-live="polite" hidden>
+      <div class="result-number"><span>Tu resultado</span><strong id="bmi-value">—</strong><small>kg/m²</small></div>
+      <div class="result-copy"><span class="result-tag" id="bmi-tag">—</span><h2 id="bmi-title">—</h2><p id="bmi-description"></p></div>
+    </section>
+
+    <section class="scale-section">
+      <div class="section-title"><div><p class="step-label">GUÍA DE REFERENCIA</p><h2>¿Cómo se interpreta?</h2></div><p>Rangos orientativos para personas adultas</p></div>
+      <div class="scale-grid">
+        <article class="scale-item"><span class="scale-dot dot-blue"></span><div><strong>Menos de 18.5</strong><span>Peso bajo</span></div></article>
+        <article class="scale-item"><span class="scale-dot dot-green"></span><div><strong>18.5 – 24.9</strong><span>Rango saludable</span></div></article>
+        <article class="scale-item"><span class="scale-dot dot-yellow"></span><div><strong>25 – 29.9</strong><span>Sobrepeso</span></div></article>
+        <article class="scale-item"><span class="scale-dot dot-orange"></span><div><strong>30 – 34.9</strong><span>Obesidad grado 1</span></div></article>
+        <article class="scale-item"><span class="scale-dot dot-red"></span><div><strong>35 o más</strong><span>Obesidad grado 2 o 3</span></div></article>
+      </div>
+    </section>
+
+    <section class="reference-section">
+      <div class="section-title"><div><p class="step-label">MATERIAL DE APOYO</p><h2>Imagen de referencia</h2></div><p>La imagen que compartiste</p></div>
+      <figure class="reference-frame"><img src="assets/referencia-imc.png" alt="Infografía de referencia sobre el índice de masa corporal y sus rangos"><figcaption>Referencia visual del cálculo y de la escala de IMC.</figcaption></figure>
+    </section>
+
+    <aside class="note"><span aria-hidden="true">i</span><p><strong>Ten en cuenta:</strong> El IMC es una estimación y no evalúa por sí solo la salud. En adolescentes, la interpretación depende de la edad y el desarrollo; consulta con un profesional de salud para entender un resultado personal.</p></aside>
+    <footer>Calculadora educativa · Cuida de ti con información confiable</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
